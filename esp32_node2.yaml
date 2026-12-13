@@ -1,0 +1,49 @@
+esphome:
+  name: esp32-seguranca-node2
+  comment: "No 2 - Sensores Corredor Direito e Fundos"
+
+esp32:
+  board: esp32dev
+
+wifi:
+  ssid: "Rede_IoT_VLAN20"
+  password: "!SecretWifiVLAN20Key!"
+  manual_ip:
+    static_ip: 192.168.20.102
+    gateway: 192.168.20.1
+    subnet: 255.255.255.0
+
+mqtt:
+  broker: 192.168.20.10
+  port: 1883
+  username: "esp32_node2"
+  password: "!MqttNode2Password!"
+  birth_message:
+    topic: residencia/seguranca/nos/esp32_node2/availability
+    payload: "online"
+  will_message:
+    topic: residencia/seguranca/nos/esp32_node2/availability
+    payload: "offline"
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO27
+      mode: INPUT
+    name: "Sensor IVP Corredor Direito"
+    state_topic: "residencia/seguranca/sensores/corredor_dir/state"
+    payload_on: "ON"
+    payload_off: "OFF"
+    filters:
+      - delayed_off: 2000ms
+
+  - platform: gpio
+    pin:
+      number: GPIO26
+      mode: INPUT
+    name: "Sensor IVP Fundos"
+    state_topic: "residencia/seguranca/sensores/fundos/state"
+    payload_on: "ON"
+    payload_off: "OFF"
+    filters:
+      - delayed_off: 2000ms
